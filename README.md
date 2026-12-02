@@ -16,8 +16,8 @@ puzzles with Kotlin programming language. Let's see what comes out of this.
 
 | Day | Puzzle                                                     |                           :star:                            |
 |:---:|------------------------------------------------------------|:-----------------------------------------------------------:|
-|  1  | [Dusty Shed](https://adventofcode.com/2028/day/1)     | [2/2](src/main/kotlin/eu/tinylinden/aoc/y2026/d01/Day01.kt) | 
-|  2  | [Fulminating Farmland](https://adventofcode.com/2028/day/2)     | [2/2](src/main/kotlin/eu/tinylinden/aoc/y2026/d02/Day02.kt) | 
+|  1  | [Dusty Shed](https://adventofcode.com/2026/day/1)     | [2/2](src/main/kotlin/eu/tinylinden/aoc/y2026/d01/Day01.kt) | 
+|  2  | [Fulminating Farmland](https://adventofcode.com/2026/day/2)     | [2/2](src/main/kotlin/eu/tinylinden/aoc/y2026/d02/Day02.kt) | 
 
 ### 2025
 
