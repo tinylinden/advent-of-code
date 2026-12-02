@@ -20,5 +20,5 @@ enum class Color {
         dist(this.ordinal, other.ordinal)
 
     private fun dist(left: Int, right: Int) =
-        if (right > left) (right - left) else (6 - (left - right))
+        if (right > left) (right - left) else (entries.size - (left - right))
 }
