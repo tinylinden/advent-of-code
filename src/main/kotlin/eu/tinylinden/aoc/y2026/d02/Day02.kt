@@ -1,24 +1,22 @@
 package eu.tinylinden.aoc.y2026.d02
 
 fun partOne(input: String): Long =
-    solve(
-        input.map { Color.valueOf("$it") }
-    )
+    input.waypoints().totalDistance()
 
 fun partTwo(input: String): Long =
-    solve(
-        input.map { Color.valueOf("$it") }.sortedDescending()
-    )
+    input.waypoints().sortedDescending().totalDistance()
 
-private fun solve(input: List<Color>): Long =
-    input.fold(Color.r to 0L) { (curr, dist), next -> next to (dist + curr.dist(next)) }.second
+private fun String.waypoints() = map { Waypoint.valueOf("$it") }
 
-enum class Color {
+private fun List<Waypoint>.totalDistance(): Long =
+    fold(Waypoint.r to 0L) { (curr, total), next -> next to (total + curr.distanceTo(next)) }.second
+
+private enum class Waypoint {
     o, y, g, b, v, r;
 
-    fun dist(other: Color): Int =
-        dist(this.ordinal, other.ordinal)
+    fun distanceTo(other: Waypoint): Int =
+        distanceBetween(this.ordinal, other.ordinal)
 
-    private fun dist(left: Int, right: Int) =
-        if (right > left) (right - left) else (entries.size - (left - right))
+    private fun distanceBetween(left: Int, right: Int) =
+        (right - left).takeIf { it > 0 } ?: (entries.size - (left - right))
 }
