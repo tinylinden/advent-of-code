@@ -1,29 +1,30 @@
 package eu.tinylinden.aoc.y2026.d02
 
 fun partOne(input: String): Long =
-    input.map { indexes[it]!! }
-        .fold(0 to 0L) { (curr, dist), next -> next to (dist + distances[curr][next]) }
-        .second
+    solve(
+        input.map { Color.valueOf("$it") }
+    )
 
 fun partTwo(input: String): Long =
-    input.toCharArray()
-        .sortedByDescending { weights[it] }
-        .map { indexes[it]!! }
-        .fold(0 to 0L) { (curr, dist), next -> next to (dist + distances[curr][next]) }
-        .second
+    solve(
+        input.map { Color.valueOf("$it") }.sortedDescending()
+    )
 
-private val distances = listOf(
-    //     r, o, y, g, b, v
-    listOf(6, 1, 2, 3, 4, 5), // r
-    listOf(5, 6, 1, 2, 3, 4), // o
-    listOf(4, 5, 6, 1, 2, 3), // y
-    listOf(3, 4, 5, 6, 1, 2), // g
-    listOf(2, 3, 4, 5, 6, 1), // b
-    listOf(1, 2, 3, 4, 5, 6), // v
-)
+private fun solve(input: List<Color>): Long =
+    input.fold(Color.r to 0L) { (curr, dist), next -> next to (dist + curr.dist(next)) }.second
 
-private val indexes =
-    "roygbv".mapIndexed { idx, chr -> chr to idx }.toMap()
+enum class Color {
+    o, y, g, b, v, r;
 
-private val weights =
-    "oygbvr".mapIndexed { idx, chr -> chr to idx }.toMap()
+    fun dist(other: Color): Int {
+        val left = this.ordinal
+        val right = other.ordinal
+
+        return when {
+            left == right -> 6
+            right > left -> right - left
+            else -> 6 - (left - right)
+        }
+    }
+
+}
