@@ -16,15 +16,9 @@ private fun solve(input: List<Color>): Long =
 enum class Color {
     o, y, g, b, v, r;
 
-    fun dist(other: Color): Int {
-        val left = this.ordinal
-        val right = other.ordinal
+    fun dist(other: Color): Int =
+        dist(this.ordinal, other.ordinal)
 
-        return when {
-            left == right -> 6
-            right > left -> right - left
-            else -> 6 - (left - right)
-        }
-    }
-
+    private fun dist(left: Int, right: Int) =
+        if (right > left) (right - left) else (6 - (left - right))
 }
