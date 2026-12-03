@@ -1,39 +1,41 @@
 package eu.tinylinden.aoc.y2026.d03
 
-import com.google.common.collect.Sets.combinations
+import com.google.common.collect.Sets
 
-fun partOne(input: String): Long = input.forest().countSquares()
-
-fun partTwo(input: String): Long = 0
-
-private typealias ForestMap = List<Set<Int>>
-
-private typealias Forest = List<TreeLine>
-private typealias TreePair = Pair<Int, Int>
-
-private data class TreeLine(val trees: Set<Int>) {
-    val treePairs: Set<TreePair> =
-        if (trees.size < 2) {
-            emptySet()
-        } else {
-            combinations(trees, 2).map { it.first() to it.last() }.toSet()
-        }
-
-    fun contains(tp: TreePair) = tp in treePairs
-}
-
-private fun Forest.countSquares(): Long {
-    fun part(idx: Int, tp: TreePair): Long {
-        val width = tp.second - tp.first
-        return if (getOrNull(idx + width)?.contains(tp) == true) 1 else 0
+fun partOne(input: String): Long {
+    val forest = input.forest()
+    return Sets.combinations(forest, 2).sumOf { combo ->
+        if (sameRow(combo) && containsSquare(combo, forest)) 1L else 0L
     }
-
-    return mapIndexed { idx, tl -> tl.treePairs.sumOf { part(idx, it) } }.sum()
 }
+
+fun partTwo(input: String): Long {
+    val forest = input.forest()
+    return Sets.combinations(forest, 2).sumOf { combo ->
+        if (containsSquare(combo, forest)) 1L else 0L
+    } / 2
+}
+
+private typealias Tree = Pair<Int, Int>
+private typealias Forest = Set<Tree>
+
+private fun sameRow(tp: Set<Tree>): Boolean = tp.first().first == tp.last().first
+
+private fun containsSquare(tp: Set<Tree>, forest: Forest): Boolean {
+    val (ax, ay) = tp.first()
+    val (bx, by) = tp.last()
+    val dx = bx - ax
+    val dy = by - ay
+
+    return Tree(bx - dy, by + dx) in forest && Tree(ax - dy, ay + dx) in forest;
+}
+
 
 private fun String.forest(): Forest =
-    lines().map { line ->
-        TreeLine(
-            trees = line.mapIndexedNotNull { idx, chr -> idx.takeIf { chr == '#' } }.toSet(),
-        )
-    }
+    lines()
+        .flatMapIndexed { row, line ->
+            line.mapIndexedNotNull { col, chr ->
+                if (chr == '#') Tree(row, col) else null
+            }
+        }
+        .toSet()
