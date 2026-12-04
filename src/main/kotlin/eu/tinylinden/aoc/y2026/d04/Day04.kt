@@ -38,11 +38,7 @@ private sealed interface Barcode {
     @JvmInline
     value class Bad(val raw: String) : Barcode {
         override fun fixLen(): Long =
-            (2..raw.length).first { len ->
-                val fix = fix(len)
-                val valid = isValid(fix)
-                valid
-            }.toLong()
+            (2..raw.length).first { len -> isValid(fix(len)) }.toLong()
 
         private fun fix(len: Int): String {
             val buf = StringBuilder(raw.take(len))
