@@ -21,8 +21,8 @@ internal class Day04Test {
         fun testCases(): Stream<Arguments> = Stream.of(
             eOne("2026", "04") { partOne(it) },
             pOne("2026", "04") { partOne(it) },
-//            eTwo("2026", "04") { partTwo(it) },
-//            pTwo("2026", "04") { partTwo(it) },
+            eTwo("2026", "04") { partTwo(it) },
+            pTwo("2026", "04") { partTwo(it) },
         )
     }
 }
