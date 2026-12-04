@@ -6,7 +6,7 @@ fun partOne(input: String): Long =
     input.lines().sumOf { barcode -> findFixLen(barcode) }
 
 fun partTwo(input: String): Long =
-    findFixLen(input.lines().joinToString(separator = ""))
+    findFixLen(input.replace("\n", ""))
 
 private fun findFixLen(barcode: String): Long {
     val distinct = barcode.toCharArray().toSet() - '?'
