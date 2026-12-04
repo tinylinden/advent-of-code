@@ -36,7 +36,7 @@ jobs:
           make prepare y=2026 d=03
           make prepare y=2026 d=04
       - name: build-and-test
-        run : ./gradlew --no-daemon test --tests 'eu.tinylinden.aoc.y2026.*' -Dtestlogger.theme=plain
+        run : ./gradlew --no-daemon test --tests 'eu.tinylinden.aoc.y2026.*' -Dtestlogger.theme=plain -Dtestlogger.showSkipped=false
       - name: test-report
         uses: ScalableCapital/action-surefire-report@v2
         if: success() || failure()
