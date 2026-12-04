@@ -25,15 +25,7 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-      - name: cache
-        uses: actions/cache@v5
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
+          cache: gradle
       - name: prepare
         env:
           SESSION: ${{ secrets.SESSION }}
@@ -42,6 +34,7 @@ jobs:
           make prepare y=2026 d=01
           make prepare y=2026 d=02
           make prepare y=2026 d=03
+          make prepare y=2026 d=04
       - name: build-and-test
         run : ./gradlew --no-daemon test --tests 'eu.tinylinden.aoc.y2026.*' -Dtestlogger.theme=plain
       - name: test-report

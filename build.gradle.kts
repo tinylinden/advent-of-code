@@ -23,6 +23,7 @@ dependencies {
     implementation(libs.jgrapht.io)
     implementation(libs.streamex)
     implementation(libs.jts.core)
+    implementation(libs.combinatoricslib3)
 
     testImplementation(libs.strikt.core)
     testImplementation(libs.junit.jupiter.api)
