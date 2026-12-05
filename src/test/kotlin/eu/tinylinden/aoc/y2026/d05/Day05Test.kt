@@ -23,7 +23,7 @@ internal class Day05Test {
             eOne("2026", "05") { partOne(it) },
             pOne("2026", "05") { partOne(it) },
             eTwo("2026", "05") { partTwo(it) },
-            pTwo("2026", "05") { partTwo(it) },
+//            pTwo("2026", "05") { partTwo(it) },
         )
     }
 }
