@@ -1,24 +1,31 @@
 package eu.tinylinden.aoc.y2026.d05
 
-import org.paukov.combinatorics3.Generator
-
 fun partOne(input: String): Long {
-    val buttons = input.buttons()
-    val all = buildSet {
-        addAll(buttons.combos(1))
-        addAll(buttons.combos(2))
-        addAll(buttons.combos(3))
-    }
+    fun part(buttons: Set<Button>, pressCount: Int, screens: Set<String>): Set<String> =
+        if (pressCount == 3) {
+            screens
+        } else {
+            part(buttons, pressCount + 1, screens + pressAll(buttons, screens))
+        }
 
-    return all.sumOf { it.toLong() }
+    return part(input.buttons(), 0, setOf("0")).sumOf { it.toLong() }
 }
 
-fun partTwo(input: String): Long = 0
+fun partTwo(input: String): Long {
+    fun part(buttons: Set<Button>, screens: Set<String>): Set<String> {
+        val newScreens = pressAll(buttons, screens).filter { screen -> screen.length < 5 }.toSet()
+        return if (screens.containsAll(newScreens)) {
+            screens
+        } else {
+            part(buttons, screens + newScreens)
+        }
+    }
 
-private fun List<Button>.press(): String = fold("0") { acc, btn -> btn(acc) }
+    return part(input.buttons(), setOf("0")).sumOf { it.toLong() }
+}
 
-private fun Set<Button>.combos(size: Int): Set<String> =
-    Generator.permutation(this).withRepetitions(size).map { it.press() }.toSet()
+private fun pressAll(buttons: Set<Button>, screens: Set<String>): Set<String> =
+    screens.flatMap { screen -> buttons.map { button -> button(screen) } }.toSet()
 
 private fun String.buttons(): Set<Button> =
     lines().flatMap { line -> line.split(' ').map { button(it) } }.toSet()
