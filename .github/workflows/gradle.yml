@@ -35,6 +35,7 @@ jobs:
           make prepare y=2026 d=02
           make prepare y=2026 d=03
           make prepare y=2026 d=04
+          make prepare y=2026 d=05
       - name: build-and-test
         run : ./gradlew --no-daemon test --tests 'eu.tinylinden.aoc.y2026.*' -Dtestlogger.theme=plain -Dtestlogger.showSkipped=false
       - name: test-report

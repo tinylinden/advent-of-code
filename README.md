@@ -20,7 +20,8 @@ puzzles with Kotlin programming language. Let's see what comes out of this.
 |  2  | [Fulminating Farmland](https://adventofcode.com/2026/day/2)     | [2/2](src/main/kotlin/eu/tinylinden/aoc/y2026/d02/Day02.kt) | 
 |  3  | [Foggy Forest](https://adventofcode.com/2026/day/3)     | [2/2](src/main/kotlin/eu/tinylinden/aoc/y2026/d03/Day03.kt) | 
 |  4  | [Perilous Pier](https://adventofcode.com/2026/day/4)     | [2/2](src/main/kotlin/eu/tinylinden/aoc/y2026/d04/Day04.kt) | 
-|     |                                                            |                            8/24                            | 
+|  5  | [Rhythmic Factory](https://adventofcode.com/2026/day/5)     | [2/2](src/main/kotlin/eu/tinylinden/aoc/y2026/d05/Day05.kt) | 
+|     |                                                            |                            10/24                            | 
 
 ### 2025
 
